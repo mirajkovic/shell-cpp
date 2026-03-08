@@ -19,7 +19,7 @@ int main() {
     if(command == "exit"){
       break;
     }
-    if(command.length() >= 5 && command.substr(0, 5) == "echo"){
+    if(command.length() >= 5 && command.substr(0, 5) == "echo "){
       std::cout << command.substr(6) << std::endl;
     }
     else{
