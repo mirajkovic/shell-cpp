@@ -22,15 +22,14 @@ int main(int argc, char* argv[]) {
 
         // display user prompt (read)
         std::cout << "$ ";
-         // Specify the name of the environment variable
-        const char* env_var_name = "PATH";
+     
 
         // Get the value of the environment variable
-        const char* env_var_value = getenv(env_var_name);
+        std::string env_var_value = std::getenv("PATH");
 
         // Check if the environment variable was found
-        if (env_var_value != nullptr) {
-            std::cout << env_var_name << " = " << env_var_value<< std::endl;
+        if (!env_var_value.empty()) {
+            std::cout  << env_var_value<< std::endl;
         }
         // read in user input (eval)
         std::string input; 
