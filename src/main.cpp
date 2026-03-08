@@ -19,7 +19,6 @@ std::vector<std::string> splitString(const std::string s, const std::string& del
 
     while(end != std::string::npos){
         token = s.substr(start, end-start);
-        std::cout << token << std::endl;
         tokens.push_back(token);
         start = end + delimLeng;
         end = s.find(delim, start);
