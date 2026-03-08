@@ -2,6 +2,7 @@
 #include <string>
 #include <vector>
 #include <algorithm>
+#include <cstdlib> 
 
 #ifdef _WIN32
 const std::string os_pathsep(";");
@@ -21,7 +22,16 @@ int main(int argc, char* argv[]) {
 
         // display user prompt (read)
         std::cout << "$ ";
-        std::cout << argv[1] << std::endl;
+         // Specify the name of the environment variable
+        const char* env_var_name = "PATH";
+
+        // Get the value of the environment variable
+        const char* env_var_value = getenv(env_var_name);
+
+        // Check if the environment variable was found
+        if (env_var_value != nullptr) {
+            std::cout << env_var_name << " = " << env_var_value<< std::endl;
+        }
         // read in user input (eval)
         std::string input; 
         std::getline(std::cin, input);
