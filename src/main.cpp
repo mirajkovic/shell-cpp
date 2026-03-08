@@ -19,9 +19,11 @@ int main() {
     if(command == "exit"){
       break;
     }
-    else{
-      std::cerr << command << ": command not found" << std::endl;
+    if(command.substr(0, 5) == "echo"){
+      std::cout << command.substr(6, command.length());
     }
+    std::cerr << command << ": command not found" << std::endl;
+    
     
   }
   
