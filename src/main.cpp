@@ -16,7 +16,13 @@ int main() {
     std::getline(std::cin, command);
 
     // print output (print)
-    std::cerr << command << ": command not found" << std::endl;
+    if(command == "exit"){
+      break;
+    }
+    else{
+      std::cerr << command << ": command not found" << std::endl;
+    }
+    
   }
   
 }
