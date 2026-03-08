@@ -76,16 +76,18 @@ int main(int argc, char* argv[]) {
                 std::cout << arguments << " is a shell builtin" << std::endl;
             } 
             else{
+                bool foundExec = false;
                 for(const auto& dir : pathDirs){
                     const std::string execPath = dir + os_dirsep + arguments;
                     if(fs::exists(execPath)){
                         if(!access(execPath.c_str(), X_OK)){
                             std::cout << arguments << " is " << execPath << std::endl;
+                            foundExec = true;
                             break;
                         }
                     }
                 }
-                std::cerr << arguments << ": not found" << std::endl;
+                if(!foundExec) std::cerr << arguments << ": not found" << std::endl;
             }
                 
         }
