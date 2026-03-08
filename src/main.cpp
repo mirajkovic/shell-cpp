@@ -21,7 +21,7 @@ std::vector<std::string> splitString(const std::string s, const std::string& del
         token = s.substr(start, end-start);
         std::cout << token << std::endl;
         tokens.push_back(token);
-        start = token.length() + delimLeng;
+        start = end + delimLeng;
         end = s.find(delim, start);
     }
 
