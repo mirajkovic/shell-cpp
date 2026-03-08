@@ -22,6 +22,7 @@ std::vector<std::string> splitString(const std::string s, const std::string& del
         std::cout << token << std::endl;
         tokens.push_back(token);
         start = token.length() + delimLeng;
+        end = s.find(delim, start);
     }
 
     return tokens; 
