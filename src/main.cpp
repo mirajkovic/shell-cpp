@@ -20,7 +20,7 @@ int main() {
       break;
     }
     if(command.length() >= 5 && command.substr(0, 5) == "echo "){
-      std::cout << command.substr(7) << std::endl;
+      std::cout << command.substr(5) << std::endl;
     }
     else{
       std::cerr << command << ": command not found" << std::endl;
