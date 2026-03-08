@@ -10,6 +10,22 @@ const std::string os_pathsep(";");
 const std::string os_pathsep(":");
 #endif
 
+std::vector<std::string> splitString(const std::string s, const std::string& delim){
+    std::vector<std::string> tokens;
+    std::string token; 
+    size_t start = 0; 
+    size_t end = s.find(delim, start);
+    size_t delimLeng = delim.length();
+
+    while(end != std::string::npos){
+        token = s.substr(start, end-start);
+        tokens.push_back(token);
+        start = token.length() + delimLeng;
+    }
+
+    return tokens; 
+}
+
 int main(int argc, char* argv[]) {
 
     // list for every builtin command 
@@ -25,11 +41,14 @@ int main(int argc, char* argv[]) {
      
 
         // Get the value of the environment variable
-        std::string env_var_value = std::getenv("PATH");
-
+        const std::string envPathVal = std::getenv("PATH");
+        std::vector<std::string> pathDirs; 
         // Check if the environment variable was found
-        if (!env_var_value.empty()) {
-            std::cout  << env_var_value<< std::endl;
+        if(!envPathVal.empty()) {
+            pathDirs = splitString(envPathVal, os_pathsep);
+            for(auto& dirs : pathDirs){
+                std::cout << dirs << std::endl;
+            }
         }
         // read in user input (eval)
         std::string input; 
@@ -46,10 +65,13 @@ int main(int argc, char* argv[]) {
         }
         if(command == "echo"){
             std::cout << arguments << std::endl;
+
         }else if(command == "type"){
             if(std::find(builtins.begin(), builtins.end(), arguments) != builtins.end()){
                 std::cout << arguments << " is a shell builtin" << std::endl;
-            }else{
+            } 
+            else{
+
                 std::cerr << arguments << ": not found" << std::endl;
             }
                 
