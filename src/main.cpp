@@ -3,11 +3,14 @@
 #include <vector>
 #include <algorithm>
 #include <cstdlib> 
+#include <filesystem>
 
 #ifdef _WIN32
 const std::string os_pathsep(";");
+const std::string os_dirsep("\");
 #else
 const std::string os_pathsep(":");
+const std::string os_dirsep("/");
 #endif
 
 std::vector<std::string> splitString(const std::string s, const std::string& delim){
@@ -47,10 +50,8 @@ int main(int argc, char* argv[]) {
         // Check if the environment variable was found
         if(!envPathVal.empty()) {
             pathDirs = splitString(envPathVal, os_pathsep);
-            for(auto& dirs : pathDirs){
-                std::cout << dirs << std::endl;
-            }
         }
+        
         // read in user input (eval)
         std::string input; 
         std::getline(std::cin, input);
@@ -72,7 +73,10 @@ int main(int argc, char* argv[]) {
                 std::cout << arguments << " is a shell builtin" << std::endl;
             } 
             else{
-
+                for(const auto& dir : pathDirs){
+                    if(std::filesystem::exists(dir + os_dirsep + arguments)){
+                    }
+                }
                 std::cerr << arguments << ": not found" << std::endl;
             }
                 
