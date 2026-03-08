@@ -3,7 +3,13 @@
 #include <vector>
 #include <algorithm>
 
-int main() {
+#ifdef _WIN32
+const std::string os_pathsep(";");
+#else
+const std::string os_pathsep(":");
+#endif
+
+int main(int argc, char* argv[]) {
 
     // list for every builtin command 
     std::vector<std::string> builtins = {"exit", "echo", "type"};
@@ -15,7 +21,7 @@ int main() {
 
         // display user prompt (read)
         std::cout << "$ ";
-
+        std::cout << argv[0] << std::endl;
         // read in user input (eval)
         std::string input; 
         std::getline(std::cin, input);
