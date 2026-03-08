@@ -2,16 +2,21 @@
 #include <string>
 
 int main() {
-  // Flush after every std::cout / std:cerr
-  std::cout << std::unitbuf;
-  std::cerr << std::unitbuf;
+  
+  while(true){
+    // Flush after every std::cout / std:cerr
+    std::cout << std::unitbuf;
+    std::cerr << std::unitbuf;
 
+    // display user prompt (read)
+    std::cout << "$ ";
 
-  std::cout << "$ ";
+    // read in user input (eval)
+    std::string command; 
+    std::getline(std::cin, command);
 
-  // read in user input
-  std::string command; 
-  std::getline(std::cin, command);
-
-  std::cerr << command << ": command not found" << std::endl;
+    // print output (print)
+    std::cerr << command << ": command not found" << std::endl;
+  }
+  
 }
