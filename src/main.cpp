@@ -22,7 +22,10 @@ int main() {
     if(command.substr(0, 5) == "echo"){
       std::cout << command.substr(6, command.length());
     }
-    std::cerr << command << ": command not found" << std::endl;
+    else{
+      std::cerr << command << ": command not found" << std::endl;
+    }
+    
     
     
   }
