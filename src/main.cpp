@@ -4,14 +4,17 @@
 #include <algorithm>
 #include <cstdlib> 
 #include <filesystem>
+#include <unistd.h>
 
 #ifdef _WIN32
 const std::string os_pathsep(";");
-const std::string os_dirsep("\");
+const std::string os_dirsep("\\");
 #else
 const std::string os_pathsep(":");
 const std::string os_dirsep("/");
 #endif
+
+namespace fs = std::filesystem;
 
 std::vector<std::string> splitString(const std::string s, const std::string& delim){
     std::vector<std::string> tokens;
@@ -74,7 +77,12 @@ int main(int argc, char* argv[]) {
             } 
             else{
                 for(const auto& dir : pathDirs){
-                    if(std::filesystem::exists(dir + os_dirsep + arguments)){
+                    const std::string execPath = dir + os_dirsep + arguments;
+                    if(fs::exists(execPath)){
+                        if(!access(execPath.c_str(), X_OK)){
+                            std::cout << arguments << " is " << execPath << std::endl;
+                            break;
+                        }
                     }
                 }
                 std::cerr << arguments << ": not found" << std::endl;
