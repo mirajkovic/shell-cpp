@@ -21,7 +21,7 @@ int main(int argc, char* argv[]) {
 
         // display user prompt (read)
         std::cout << "$ ";
-        std::cout << argv[0] << std::endl;
+        std::cout << argv[1] << std::endl;
         // read in user input (eval)
         std::string input; 
         std::getline(std::cin, input);
